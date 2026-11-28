@@ -9,7 +9,7 @@ export function openGoogleCalendar() {
 export function downloadIcsFile() {
   const icsData = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mokshita & Jatin Wedding//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
-    "UID:wedding-apoorva-shivam-20270124@wedding.com", "DTSTAMP:20261103T000000Z", "DTSTART:20270124T130000Z", "DTEND:20270124T183000Z",
+    "UID:wedding-mokshita-jatin-20270124@wedding.com", "DTSTAMP:20261103T000000Z", "DTSTART:20270124T130000Z", "DTEND:20270124T183000Z",
     "SUMMARY:Wedding of Mokshita & Jatin", "DESCRIPTION:Wedding celebrations of Mokshita & Jatin.", "LOCATION:Wedding venue to be announced", "STATUS:CONFIRMED", "END:VEVENT", "END:VCALENDAR"
   ].join("\r\n");
   const blob = new Blob([icsData], { type: "text/calendar;charset=utf-8" });
