@@ -124,18 +124,20 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           />
         </div>
 
-        {/* Couple names on one line */}
+        {/* Names arranged as requested: bride, ampersand, groom */}
         <h1
-          className="font-normal whitespace-nowrap"
+          className="font-normal flex flex-col items-center"
           style={{
             fontFamily: "'Great Vibes', 'Dancing Script', cursive",
             color: "#f5e6e0",
-            fontSize: "clamp(2.35rem, 8.2vw, 3.8rem)",
-            lineHeight: 1.15,
+            fontSize: "clamp(2.65rem, 10vw, 4.35rem)",
+            lineHeight: 1.02,
             textShadow: "0 2px 14px rgba(0,0,0,0.75)",
           }}
         >
-          Mokshita &amp; Jatin
+          <span>Mokshita</span>
+          <span style={{ fontSize: "0.62em", lineHeight: 1.2, margin: "0.06em 0" }}>&amp;</span>
+          <span>Jatin</span>
         </h1>
         <p
           className="mt-2 tracking-[0.22em] uppercase"

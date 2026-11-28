@@ -80,7 +80,7 @@ export default function App() {
       <div className="hidden md:flex desktop-flank-left">
         <div className="desktop-header-pill">
           <span style={{ color: "#f5d77f" }}>✦</span>
-          <span style={{ color: "#ffffff", fontWeight: 700 }}>MOKSHITA &amp; JATIN</span>
+          <span style={{ color: "#ffffff", fontWeight: 700 }}>APOORVA &amp; SHIVAM</span>
         </div>
       </div>
 
