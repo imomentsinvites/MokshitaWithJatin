@@ -162,18 +162,19 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
       {/* Guru Ji blessing stays briefly after the first tap, then fades away. */}
       {showGuruBlessing && (
         <div
-          className={`absolute inset-x-0 top-[25%] z-30 flex justify-center px-4 pointer-events-none transition-opacity duration-[1900ms] ease-in-out ${
+          className={`absolute inset-x-0 z-30 flex justify-center px-4 pointer-events-none transition-opacity duration-[1900ms] ease-in-out ${
             fadeGuruBlessing ? "opacity-0" : "opacity-100"
           }`}
           aria-label="Blessings always Guru Ji"
+          style={{ top: "15%" }}
         >
           <p
-            className="rounded-full px-5 py-2 text-center"
+            className="rounded-full px-4 py-1.5 text-center"
             style={{
               fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
-              fontSize: "clamp(1.2rem, 4.8vw, 1.65rem)",
+              fontSize: "clamp(1rem, 3.8vw, 1.25rem)",
               fontWeight: 600,
-              letterSpacing: "0.045em",
+              letterSpacing: "0.035em",
               lineHeight: 1.15,
               color: "#ffe7a8",
               background: "linear-gradient(180deg, rgba(24,15,12,0.66), rgba(24,15,12,0.42))",
