@@ -80,7 +80,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           after the guest taps to start the entry video. */}
       {showGuruBlessing && (
         <div
-          className={`absolute inset-x-0 top-[5.5%] z-30 flex justify-center px-4 pointer-events-none transition-opacity duration-[1900ms] ease-in-out ${
+          className={`absolute inset-x-0 top-[3%] z-30 flex justify-center px-4 pointer-events-none transition-opacity duration-[1900ms] ease-in-out ${
             fadeGuruBlessing ? "opacity-0" : "opacity-100"
           }`}
           aria-label="Blessings always Guru Ji"
