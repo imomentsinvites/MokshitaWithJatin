@@ -13,9 +13,6 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
   const handleHeroClick = () => {
     if (!isVideoPlaying && onStartPlayback) {
       onStartPlayback();
-
-      // Keep the Guru Ji blessing visible briefly after the opening is tapped,
-      // then fade it away gently while the entry video continues.
       setTimeout(() => setFadeGuruBlessing(true), 2000);
       setTimeout(() => setShowGuruBlessing(false), 3900);
     }
@@ -75,37 +72,6 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
         onTimeUpdate={handleTimeUpdate}
         onEnded={handleOpeningEnded}
       />
-
-      {/* Compact Guru Ji blessing: visible on the opening poster and briefly
-          after the guest taps to start the entry video. */}
-      {showGuruBlessing && (
-        <div
-          className={`absolute inset-x-0 top-[3%] z-30 flex justify-center px-4 pointer-events-none transition-opacity duration-[1900ms] ease-in-out ${
-            fadeGuruBlessing ? "opacity-0" : "opacity-100"
-          }`}
-          aria-label="Blessings always Guru Ji"
-        >
-          <p
-            className="rounded-full px-5 py-2 text-center"
-            style={{
-              fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
-              fontSize: "clamp(1.2rem, 4.8vw, 1.65rem)",
-              fontWeight: 600,
-              letterSpacing: "0.045em",
-              lineHeight: 1.15,
-              color: "#ffe7a8",
-              background: "linear-gradient(180deg, rgba(24,15,12,0.66), rgba(24,15,12,0.42))",
-              border: "1px solid rgba(255,225,163,0.58)",
-              boxShadow: "0 3px 18px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.12)",
-              textShadow: "0 1px 5px rgba(0,0,0,0.9)",
-              backdropFilter: "blur(5px)",
-              WebkitBackdropFilter: "blur(5px)",
-            }}
-          >
-            Blessings always Guru Ji
-          </p>
-        </div>
-      )}
 
       {/* Cinematic Vignette Overlay matching reference */}
       <div
@@ -178,18 +144,50 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           <span>Jatin</span>
         </h1>
         <p
-          className="mt-2 tracking-[0.22em] uppercase"
+          className="hero-hashtag"
           style={{
             fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
             color: "#f1d2a9",
-            fontSize: "clamp(0.78rem, 2.8vw, 0.98rem)",
+            fontSize: "clamp(1.05rem, 3.4vw, 1.25rem)",
             fontWeight: 600,
+            fontStyle: "italic",
+            letterSpacing: "0.08em",
             textShadow: "0 2px 10px rgba(0,0,0,0.8)",
           }}
         >
           #MoJaForever
         </p>
       </div>
+
+      {/* Guru Ji blessing stays briefly after the first tap, then fades away. */}
+      {showGuruBlessing && (
+        <div
+          className={`absolute inset-x-0 top-[3%] z-30 flex justify-center px-4 pointer-events-none transition-opacity duration-[1900ms] ease-in-out ${
+            fadeGuruBlessing ? "opacity-0" : "opacity-100"
+          }`}
+          aria-label="Blessings always Guru Ji"
+        >
+          <p
+            className="rounded-full px-5 py-2 text-center"
+            style={{
+              fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
+              fontSize: "clamp(1.2rem, 4.8vw, 1.65rem)",
+              fontWeight: 600,
+              letterSpacing: "0.045em",
+              lineHeight: 1.15,
+              color: "#ffe7a8",
+              background: "linear-gradient(180deg, rgba(24,15,12,0.66), rgba(24,15,12,0.42))",
+              border: "1px solid rgba(255,225,163,0.58)",
+              boxShadow: "0 3px 18px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.12)",
+              textShadow: "0 1px 5px rgba(0,0,0,0.9)",
+              backdropFilter: "blur(5px)",
+              WebkitBackdropFilter: "blur(5px)",
+            }}
+          >
+            Blessings always Guru Ji
+          </p>
+        </div>
+      )}
 
       {/* Unopened hint at bottom of envelope screen */}
       {!isVideoPlaying && (
