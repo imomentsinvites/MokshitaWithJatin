@@ -5,12 +5,19 @@ import { WEDDING_DATA } from "../constants/weddingData";
 export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded }) {
   const videoRef = useRef(null);
   const [showOverlay, setShowOverlay] = useState(false);
+  const [showGuruBlessing, setShowGuruBlessing] = useState(true);
+  const [fadeGuruBlessing, setFadeGuruBlessing] = useState(false);
   const assetBase = import.meta.env.BASE_URL;
 
   // Handle click on the hero screen to start playback
   const handleHeroClick = () => {
     if (!isVideoPlaying && onStartPlayback) {
       onStartPlayback();
+
+      // Keep the Guru Ji blessing visible briefly after the opening is tapped,
+      // then fade it away gently while the entry video continues.
+      setTimeout(() => setFadeGuruBlessing(true), 2000);
+      setTimeout(() => setShowGuruBlessing(false), 3900);
     }
   };
 
@@ -69,134 +76,21 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
         onEnded={handleOpeningEnded}
       />
 
-      {/* Cinematic Vignette Overlay matching reference */}
-      <div
-        className={`absolute inset-0 pointer-events-none transition-opacity duration-1000 ${showOverlay ? "opacity-100" : "opacity-0"
+      {/* Compact Guru Ji blessing: visible on the opening poster and briefly
+          after the guest taps to start the entry video. */}
+      {showGuruBlessing && (
+        <div
+          className={`absolute inset-x-0 top-[5.5%] z-30 flex justify-center px-4 pointer-events-none transition-opacity duration-[1900ms] ease-in-out ${
+            fadeGuruBlessing ? "opacity-0" : "opacity-100"
           }`}
-        style={{
-          background:
-            "linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.15) 45%, rgba(0,0,0,0.55) 100%)",
-        }}
-      />
-
-      {/* Opened Couple Names Overlay - Appears at time 0.08 */}
-      <div
-        className={`relative z-10 flex w-full flex-col items-center justify-center px-4 sm:px-6 text-center transition-all duration-1000 transform ${showOverlay
-            ? "opacity-100 translate-y-0 pointer-events-auto"
-            : "opacity-0 translate-y-6 pointer-events-none"
-          }`}
-      >
-        {/* 1. Top Heart Icon */}
-        <div className="mb-2">
-          <HeartIcon
-            size={24}
-            className="mx-auto"
-            style={{ color: "#f5e6e0" }}
-          />
-        </div>
-
-        {/* 2. Intro Message in 'Great Vibes' / Dancing Script */}
-        <p
-          className="mb-1.5 whitespace-pre-line leading-tight"
-          style={{
-            fontFamily: "'Great Vibes', 'Dancing Script', cursive",
-            color: "#f5e6e0",
-            fontSize: "clamp(22px, 5.5vw, 26px)",
-            textShadow: "0 2px 12px rgba(0,0,0,0.75)",
-          }}
-        >
-          {WEDDING_DATA.introMessage}
-        </p>
-
-        {/* 3. Divider with Center Heart */}
-        <div className="mt-1.5 mb-3 sm:mb-4 flex items-center justify-center gap-2.5">
-          <div
-            className="h-px w-14"
-            style={{ backgroundColor: "rgba(245,230,224,0.45)" }}
-          />
-          <HeartIcon
-            size={10}
-            style={{ color: "#f5e6e0" }}
-          />
-          <div
-            className="h-px w-14"
-            style={{ backgroundColor: "rgba(245,230,224,0.45)" }}
-          />
-        </div>
-
-        {/* Names arranged as requested: bride, ampersand, groom */}
-        <h1
-          className="font-normal flex flex-col items-center"
-          style={{
-            fontFamily: "'Great Vibes', 'Dancing Script', cursive",
-            color: "#f5e6e0",
-            fontSize: "clamp(2.65rem, 10vw, 4.35rem)",
-            lineHeight: 1.02,
-            textShadow: "0 2px 14px rgba(0,0,0,0.75)",
-          }}
-        >
-          <span>Mokshita</span>
-          <span style={{ fontSize: "0.62em", lineHeight: 1.2, margin: "0.06em 0" }}>&amp;</span>
-          <span>Jatin</span>
-        </h1>
-        <p
-          className="hero-hashtag"
-          style={{
-            fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
-            color: "#f1d2a9",
-            fontSize: "clamp(1.05rem, 3.4vw, 1.25rem)",
-            fontWeight: 600,
-            fontStyle: "italic",
-            letterSpacing: "0.08em",
-            textShadow: "0 2px 10px rgba(0,0,0,0.8)",
-          }}
-        >
-          #MoJaForever
-        </p>
-      </div>
-
-      {/* Guru Ji blessing appears only on the unopened cover and fades with the first tap. */}
-      {!isVideoPlaying && (
-        <p
-          className="hero-guru-blessing absolute inset-x-0 top-10 z-20 text-center pointer-events-none"
           aria-label="Blessings always Guru Ji"
         >
-          Blessings always Guru Ji
-        </p>
-      )}
-
-      {/* Unopened hint at bottom of envelope screen */}
-      {!isVideoPlaying && (
-        <div className="absolute inset-x-0 bottom-8 z-20 flex flex-col items-center gap-2 pointer-events-none animate-pulse-slow">
-          <div className="px-4 py-1.5 rounded-full bg-black/40 border border-white/20 backdrop-blur-md text-[#f5e6e0] text-xs font-display tracking-widest uppercase">
-            Tap anywhere to open
-          </div>
-        </div>
-      )}
-
-      {/* 7. Bottom Bouncing Scroll Down indicator */}
-      {showOverlay && (
-        <div className="absolute inset-x-0 bottom-12 z-10 flex flex-col items-center gap-1.5 pointer-events-none animate-bounce-slow">
-          <span
-            className="text-xs uppercase tracking-[0.25em]"
+          <p
+            className="rounded-full px-5 py-2 text-center"
             style={{
-              color: "rgba(245,230,224,0.75)",
-              textShadow: "0 1px 6px rgba(0,0,0,0.7)",
-            }}
-          >
-            SCROLL
-          </span>
-          <svg
-            className="w-5 h-5"
-            style={{ color: "#f5e6e0" }}
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-          </svg>
-        </div>
-      )}
-    </section>
-  );
-}
+              fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
+              fontSize: "clamp(1.2rem, 4.8vw, 1.65rem)",
+              fontWeight: 600,
+              letterSpacing: "0.045em",
+              lineHeight: 1.15,
+              color: "#ffe7a8",
