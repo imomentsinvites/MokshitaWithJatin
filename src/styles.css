@@ -5766,3 +5766,29 @@ html, body {
 @media (max-width: 480px) {
   .scratch-section > div { max-width: 100%; }
 }
+
+
+/* Final invitation refinements */
+.hero-hashtag {
+  margin-top: 1.35rem;
+  text-transform: none;
+  line-height: 1.2;
+}
+.hero-guru-blessing {
+  color: #f3d9ad;
+  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+  font-size: clamp(1.15rem, 4.2vw, 1.45rem);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: .055em;
+  line-height: 1.3;
+  padding: 0 18px;
+  text-shadow: 0 2px 12px rgba(0,0,0,.82), 0 0 18px rgba(225,184,119,.28);
+}
+.welcome-parent-line {
+  margin-top: 12px;
+  line-height: 1.5;
+}
+.welcome-blessing {
+  margin-bottom: 8px;
+}

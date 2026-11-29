@@ -8,8 +8,6 @@ import { CountdownSection } from "./components/CountdownSection";
 import { TimelineSection } from "./components/TimelineSection";
 import { VenueSection } from "./components/VenueSection";
 import { RSVPSection } from "./components/RSVPSection";
-import { FooterSection } from "./components/FooterSection";
-import { WEDDING_DATA } from "./constants/weddingData";
 
 export default function App() {
   const audioRef = useRef(null);
@@ -131,15 +129,7 @@ export default function App() {
 
         {/* RSVP form replaces the former elders' blessings slide */}
         <RSVPSection />
-
-        {/* Footer & End Message Section */}
-        <FooterSection />
       </main>
-
-      {/* Desktop Bottom Footer Note (Visible with bright luminous contrast) */}
-      <footer className="hidden md:block select-none desktop-footer-text">
-        {WEDDING_DATA.datesSummary}
-      </footer>
     </div>
   );
 }
