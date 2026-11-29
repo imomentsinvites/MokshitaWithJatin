@@ -10,10 +10,9 @@ export function RSVPSection() {
         <p className="event-eyebrow">We would be delighted to have you with us</p>
         <h2 className="font-calligraphy text-4xl md:text-5xl text-primary mb-2">RSVP</h2>
         <div className="mx-auto mt-6 max-w-xs rounded-2xl border border-primary/25 bg-white/40 px-8 py-6 shadow-sm backdrop-blur-sm">
-          <p className="text-xs uppercase tracking-[0.24em] text-primary/75">Kindly respond to</p>
-          <p className="mt-3 font-display text-2xl text-primary">{WEDDING_DATA.rsvpName}</p>
-          <div className="mx-auto mt-4 h-px w-16 bg-primary/40" />
-          <p className="mt-4 text-sm italic text-primary/80">Your presence will mean the world to us</p>
+          <p className="font-display text-2xl text-primary">{WEDDING_DATA.rsvpName}</p>
+          <div className="mx-auto mt-5 h-px w-16 bg-primary/40" />
+          <p className="mt-5 text-sm italic text-primary/80">Your presence will mean the world to us</p>
         </div>
       </div>
     </section>

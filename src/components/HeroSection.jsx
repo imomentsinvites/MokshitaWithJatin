@@ -140,18 +140,30 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           <span>Jatin</span>
         </h1>
         <p
-          className="mt-2 tracking-[0.22em] uppercase"
+          className="hero-hashtag"
           style={{
             fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
             color: "#f1d2a9",
-            fontSize: "clamp(0.78rem, 2.8vw, 0.98rem)",
+            fontSize: "clamp(1.05rem, 3.4vw, 1.25rem)",
             fontWeight: 600,
+            fontStyle: "italic",
+            letterSpacing: "0.08em",
             textShadow: "0 2px 10px rgba(0,0,0,0.8)",
           }}
         >
           #MoJaForever
         </p>
       </div>
+
+      {/* Guru Ji blessing appears only on the unopened cover and fades with the first tap. */}
+      {!isVideoPlaying && (
+        <p
+          className="hero-guru-blessing absolute inset-x-0 top-10 z-20 text-center pointer-events-none"
+          aria-label="Blessings always Guru Ji"
+        >
+          Blessings always Guru Ji
+        </p>
+      )}
 
       {/* Unopened hint at bottom of envelope screen */}
       {!isVideoPlaying && (
