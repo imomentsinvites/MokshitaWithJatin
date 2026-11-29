@@ -166,7 +166,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
             fadeGuruBlessing ? "opacity-0" : "opacity-100"
           }`}
           aria-label="Blessings always Guru Ji"
-          style={{ top: "15%" }}
+          style={{ top: "20%" }}
         >
           <p
             className="rounded-full px-4 py-1.5 text-center"
