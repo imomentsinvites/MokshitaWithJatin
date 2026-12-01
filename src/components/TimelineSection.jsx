@@ -16,7 +16,8 @@ export function TimelineSection() {
               <img
                 src={`${assetBase}assets/events/${event.image}`}
                 alt=""
-                loading="lazy"
+                loading={event.id === "sangeet" ? "eager" : "lazy"}
+                decoding="async"
                 onError={(e) => { e.currentTarget.style.display = "none"; }}
               />
             </div>

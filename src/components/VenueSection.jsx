@@ -2,10 +2,44 @@ import React, { useEffect, useRef, useState } from "react";
 import { OrnateDivider, MapPinIcon, NavigationIcon, ExternalLinkIcon } from "./common/Icons";
 import { WEDDING_DATA } from "../constants/weddingData";
 
+const residenceMap = "https://maps.google.com/?q=28.473989,77.013046";
+
 const venueDetails = [
-  { title: "21 & 23 January 2027", events: "Mata Ki Chowki · Mehndi & Ladies Sangeet · Haldi & Ghada Ghadoli", name: "782, Chhabra’s Residence", address: "Sector 4, Gurgaon", maps: WEDDING_DATA.venues[0].maps },
-  { title: "22 January 2027", events: "Engagement", name: "S. Courtyard", address: "Near Hanuman Murti, Faridabad", maps: WEDDING_DATA.venues[1].maps },
-  { title: "24 January 2027", events: "Wedding", name: "HUDA Gymkhana Club", address: "Sector 4, Gurgaon", maps: "https://www.google.com/maps/search/?api=1&query=HUDA+Gymkhana+Club+Sector+4+Gurgaon" },
+  {
+    title: "20 January 2027",
+    events: "Mehndi · 3:00 PM",
+    name: "Our Residence",
+    address: "Gurgaon",
+    maps: residenceMap,
+  },
+  {
+    title: "21 January 2027",
+    events: "Mata Ki Chowki · 6:00 PM",
+    name: "Our Residence",
+    address: "Gurgaon",
+    maps: residenceMap,
+  },
+  {
+    title: "22 January 2027",
+    events: "Engagement · 7:00 PM",
+    name: "Venue to be decided",
+    address: "",
+    maps: "",
+  },
+  {
+    title: "23 January 2027",
+    events: "Haldi and Ghada Ghadoli · 10:00 AM",
+    name: "Our Residence",
+    address: "Gurgaon",
+    maps: residenceMap,
+  },
+  {
+    title: "23 January 2027",
+    events: "Wedding · 7:00 PM",
+    name: "The Club House",
+    address: "HUDA Gymkhana Club, Sector 4, Gurgaon",
+    maps: "https://maps.app.goo.gl/LDemTj824oiStsQW7?g_st=ic",
+  },
 ];
 
 export function VenueSection() {
