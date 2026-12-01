@@ -30,7 +30,7 @@ export const WEDDING_DATA = {
   ],
   events: [
     { id: "mata-ki-chowki", image: "satsang.jpg" },
-    { id: "engagement", image: "sangeet.jpg" },
+    { id: "sangeet", image: "sangeet.jpg" },
     { id: "mehendi", image: "mehendi.jpg" },
     { id: "haldi", image: "haldi.jpg" },
     { id: "wedding", image: "wedding.jpg" },
