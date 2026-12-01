@@ -1,37 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import { OrnateDivider, MapPinIcon, NavigationIcon, ExternalLinkIcon } from "./common/Icons";
-import { WEDDING_DATA } from "../constants/weddingData";
-
-const residenceMap = "https://maps.google.com/?q=28.473989,77.013046";
 
 const venueDetails = [
   {
-    title: "20 January 2027",
-    events: "Mehndi · 3:00 PM",
-    name: "Our Residence",
-    address: "Gurgaon",
-    maps: residenceMap,
-  },
-  {
-    title: "21 January 2027",
-    events: "Mata Ki Chowki · 6:00 PM",
-    name: "Our Residence",
-    address: "Gurgaon",
-    maps: residenceMap,
-  },
-  {
-    title: "22 January 2027",
-    events: "Engagement · 7:00 PM",
-    name: "Venue to be decided",
-    address: "",
-    maps: "",
-  },
-  {
-    title: "23 January 2027",
-    events: "Haldi and Ghada Ghadoli · 10:00 AM",
-    name: "Our Residence",
-    address: "Gurgaon",
-    maps: residenceMap,
+    title: "20, 21 & 23 January 2027",
+    events: "Mehndi · 3:00 PM  |  Mata Ki Chowki · 6:00 PM  |  Haldi & Ghada Ghadoli · 10:00 AM",
+    name: "782, Chhabra’s Residence",
+    address: "Sector 4, Gurgaon",
+    maps: "https://maps.google.com/?q=28.473989,77.013046",
   },
   {
     title: "23 January 2027",
@@ -82,8 +58,8 @@ export function VenueSection() {
         <div className="venue-journey">
           <div className="venue-journey-track" aria-hidden="true"><span /></div>
           <div className="venue-luxe-list">
-            {venueDetails.map((venue, index) => (
-              <article className="venue-luxe-card" key={`${venue.title}-${index}`}>
+            {venueDetails.map((venue) => (
+              <article className="venue-luxe-card" key={venue.name}>
                 <span className="venue-date">{venue.title}</span>
                 <span className="venue-events">{venue.events}</span>
                 <h3>{venue.name}</h3>
