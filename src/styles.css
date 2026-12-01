@@ -5792,3 +5792,18 @@ html, body {
 .welcome-blessing {
   margin-bottom: 8px;
 }
+
+
+/* Mokshita & Jatin final colour and readability refinements */
+.welcome-blessing,
+.welcome-invite,
+.welcome-couple,
+.welcome-parent-line,
+.welcome-closing {
+  color: #f2d39a;
+  text-shadow: 0 1px 5px rgba(53, 19, 34, .42);
+}
+.welcome-couple { color: #f6dba8; font-weight: 500; }
+.welcome-topline, .welcome-with, .luxe-ornament { color: #f4d49b; }
+.welcome-with span, .luxe-ornament span { background: linear-gradient(90deg, transparent, #e6bd79); }
+.hero-hashtag { color: #f2d39a !important; }
