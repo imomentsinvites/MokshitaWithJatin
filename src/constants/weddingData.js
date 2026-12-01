@@ -18,7 +18,7 @@ export const WEDDING_DATA = {
   venues: [
     { id: "chhabra-residence", date: "21, 23 & 24 January 2027", name: "782, Chhabra’s Residence", address: "Sector 4, Gurgaon", maps: "https://www.google.com/maps/search/?api=1&query=782+Chhabra+Residence+Sector+4+Gurgaon" },
     { id: "engagement", date: "22 January 2027", name: "S. Courtyard", address: "Near Hanuman Murti, Faridabad", maps: "https://www.google.com/maps/search/?api=1&query=S+Courtyard+near+Hanuman+Murti+Faridabad" },
-    { id: "wedding", date: "24 January 2027", name: "Wedding Venue", address: "To be decided", maps: "" },
+    { id: "wedding", date: "24 January 2027", name: "HUDA Gymkhana Club", address: "Sector 4, Gurgaon", maps: "https://www.google.com/maps/search/?api=1&query=HUDA+Gymkhana+Club+Sector+4+Gurgaon" },
   ],
   welcomeMessage: "Mrs. Reema & Mr. Nishan Chhabra invite you to celebrate the wedding ceremony of their daughter Mokshita with Jatin, son of Mrs. Suman & Mr. Mahinder Kapoor.",
   rsvpName: "Yuvraj Chhabra",
