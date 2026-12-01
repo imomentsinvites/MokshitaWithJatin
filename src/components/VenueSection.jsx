@@ -3,9 +3,9 @@ import { OrnateDivider, MapPinIcon, NavigationIcon, ExternalLinkIcon } from "./c
 import { WEDDING_DATA } from "../constants/weddingData";
 
 const venueDetails = [
-  { title: "21, 23 & 24 January 2027", events: "Mata Ki Chowki · Mehndi & Ladies Sangeet · Haldi & Ghada Ghadoli", name: "782, Chhabra’s Residence", address: "Sector 4, Gurgaon", maps: WEDDING_DATA.venues[0].maps },
+  { title: "21 & 23 January 2027", events: "Mata Ki Chowki · Mehndi & Ladies Sangeet · Haldi & Ghada Ghadoli", name: "782, Chhabra’s Residence", address: "Sector 4, Gurgaon", maps: WEDDING_DATA.venues[0].maps },
   { title: "22 January 2027", events: "Engagement", name: "S. Courtyard", address: "Near Hanuman Murti, Faridabad", maps: WEDDING_DATA.venues[1].maps },
-  { title: "24 January 2027", events: "Wedding", name: "Wedding Venue", address: "To be decided", maps: "" },
+  { title: "24 January 2027", events: "Wedding", name: "HUDA Gymkhana Club", address: "Sector 4, Gurgaon", maps: "https://www.google.com/maps/search/?api=1&query=HUDA+Gymkhana+Club+Sector+4+Gurgaon" },
 ];
 
 export function VenueSection() {
