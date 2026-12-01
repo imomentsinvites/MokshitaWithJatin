@@ -22,7 +22,7 @@ export function BlessingsSection() {
         <div className="rsvp-block">
           <p>We look forward to celebrating with you</p>
           <a className="whatsapp-btn" href={`https://wa.me/?text=${message}`} target="_blank" rel="noreferrer">
-            <WhatsAppIcon className="w-5 h-5 text-white" /> <span>RSVP on WhatsApp</span>
+            <WhatsAppIcon className="w-5 h-5" style={{ color: "#7b263f" }} /> <span>RSVP on WhatsApp</span>
           </a>
           <span className="rsvp-number">RSVP: {WEDDING_DATA.rsvpName}</span>
         </div>
