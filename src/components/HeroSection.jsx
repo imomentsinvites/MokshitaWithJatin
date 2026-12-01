@@ -105,10 +105,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           style={{
             fontFamily: "'Great Vibes', 'Dancing Script', cursive",
             color: "#7b263f",
-            background: "rgba(255, 235, 224, .82)",
-            borderRadius: "999px",
-            padding: "5px 18px 7px",
-            textShadow: "0 1px 1px rgba(255,255,255,.75)",
+            textShadow: "0 2px 3px rgba(255, 238, 220, .95), 0 3px 12px rgba(35, 10, 20, .85)",
             fontSize: "clamp(22px, 5.5vw, 26px)",
           }}
         >
@@ -137,10 +134,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           style={{
             fontFamily: "'Great Vibes', 'Dancing Script', cursive",
             color: "#7b263f",
-            background: "rgba(255, 235, 224, .82)",
-            borderRadius: "999px",
-            padding: "5px 18px 7px",
-            textShadow: "0 1px 1px rgba(255,255,255,.75)",
+            textShadow: "0 2px 3px rgba(255, 238, 220, .95), 0 3px 14px rgba(35, 10, 20, .85)",
             fontSize: "clamp(2.65rem, 10vw, 4.35rem)",
             lineHeight: 1.02,
           }}
