@@ -95,7 +95,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           <HeartIcon
             size={24}
             className="mx-auto"
-            style={{ color: "#e8c27e" }}
+            style={{ color: "#B5122A", filter: "drop-shadow(0 1px 4px rgba(255,230,230,.55))" }}
           />
         </div>
 
@@ -116,15 +116,15 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
         <div className="mt-1.5 mb-3 sm:mb-4 flex items-center justify-center gap-2.5">
           <div
             className="h-px w-14"
-            style={{ backgroundColor: "rgba(232,194,126,0.75)" }}
+            style={{ backgroundColor: "rgba(181,18,42,0.62)" }}
           />
           <HeartIcon
             size={10}
-            style={{ color: "#e8c27e" }}
+            style={{ color: "#B5122A", filter: "drop-shadow(0 1px 3px rgba(255,230,230,.5))" }}
           />
           <div
             className="h-px w-14"
-            style={{ backgroundColor: "rgba(232,194,126,0.75)" }}
+            style={{ backgroundColor: "rgba(181,18,42,0.62)" }}
           />
         </div>
 
