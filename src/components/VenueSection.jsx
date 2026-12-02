@@ -5,15 +5,15 @@ const venueDetails = [
   {
     title: "20, 21 & 23 January 2027",
     events: "Mehndi · 3:00 PM  |  Mata Ki Chowki · 6:00 PM  |  Haldi & Ghada Ghadoli · 11:00 AM",
-    name: "782, Chhabra’s Residence",
-    address: "Sector 4, Gurgaon",
+    name: "Chhabra’s",
+    address: "2nd Floor 782, Sector 4, Gurugram",
     maps: "https://maps.google.com/?q=28.473989,77.013046",
   },
   {
     title: "23 January 2027",
     events: "Wedding · 7:00 PM",
     name: "The Club House",
-    address: "HUDA Gymkhana Club, Sector 4, Gurgaon",
+    address: "HUDA Gymkhana Club, Sector 4, Gurugram",
     maps: "https://maps.app.goo.gl/LDemTj824oiStsQW7?g_st=ic",
   },
 ];
