@@ -4,7 +4,7 @@ import { OrnateDivider, MapPinIcon, NavigationIcon, ExternalLinkIcon } from "./c
 const venueDetails = [
   {
     title: "20, 21 & 23 January 2027",
-    events: "Mehndi · 3:00 PM  |  Mata Ki Chowki · 6:00 PM  |  Haldi & Ghada Ghadoli · 10:00 AM",
+    events: "Mehndi · 3:00 PM  |  Mata Ki Chowki · 6:00 PM  |  Haldi & Ghada Ghadoli · 11:00 AM",
     name: "782, Chhabra’s Residence",
     address: "Sector 4, Gurgaon",
     maps: "https://maps.google.com/?q=28.473989,77.013046",
