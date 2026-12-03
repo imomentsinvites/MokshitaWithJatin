@@ -150,7 +150,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           style={{
             fontFamily: "'Great Vibes', 'Dancing Script', cursive",
             color: "#B5122A",
-            textShadow: "0 0 3px rgba(255,255,255,1), 0 0 9px rgba(255,225,230,.95), 0 0 18px rgba(181,18,42,.9), 0 3px 15px rgba(0,0,0,.9)",
+            textShadow: "0 2px 3px rgba(0,0,0,.75), 0 0 2px rgba(255,255,255,.65)",
             fontSize: "clamp(2.65rem, 10vw, 4.35rem)",
             lineHeight: 1.02,
           }}
@@ -168,11 +168,13 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           style={{
             fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
             color: "#B5122A",
+            WebkitTextFillColor: "#B5122A",
+            WebkitTextStroke: "0.25px rgba(255,245,240,.9)",
             fontSize: "clamp(1.05rem, 3.4vw, 1.25rem)",
             fontWeight: 700,
             fontStyle: "italic",
             letterSpacing: "0.08em",
-            textShadow: "0 0 2px rgba(255,255,255,1), 0 0 7px rgba(255,225,230,1), 0 0 14px rgba(181,18,42,.95), 0 2px 10px rgba(0,0,0,.95)",
+            textShadow: "0 1px 3px rgba(0,0,0,.85), 0 0 3px rgba(255,255,255,.55)",
           }}
         >
           #MoJaForever
@@ -180,9 +182,10 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
             aria-label="red heart"
             style={{
               color: "#B5122A",
+              WebkitTextFillColor: "#B5122A",
               fontStyle: "normal",
               marginLeft: "5px",
-              textShadow: "0 0 5px rgba(255,255,255,1), 0 0 12px rgba(181,18,42,.95)",
+              textShadow: "0 1px 3px rgba(0,0,0,.8), 0 0 2px rgba(255,255,255,.65)",
             }}
           >
             ♥
@@ -244,7 +247,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
             className="text-xs uppercase tracking-[0.25em] font-semibold"
             style={{
               color: "#B5122A",
-              textShadow: "0 0 3px rgba(255,255,255,1), 0 0 8px rgba(255,225,230,1), 0 0 15px rgba(181,18,42,.95), 0 2px 7px rgba(0,0,0,.95)",
+              textShadow: "0 1px 3px rgba(0,0,0,.9), 0 0 3px rgba(255,255,255,.65)",
             }}
           >
             SCROLL
