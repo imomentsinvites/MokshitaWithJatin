@@ -105,7 +105,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           style={{
             fontFamily: "'Great Vibes', 'Dancing Script', cursive",
             color: "#B5122A",
-            textShadow: "0 2px 3px rgba(255, 238, 220, .95), 0 3px 12px rgba(35, 10, 20, .85)",
+            textShadow: "0 0 2px rgba(255,255,255,1), 0 0 8px rgba(255,235,235,.95), 0 3px 14px rgba(35,10,20,.95)",
             fontSize: "clamp(22px, 5.5vw, 26px)",
           }}
         >
@@ -116,7 +116,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
         <div className="mt-1.5 mb-3 sm:mb-4 flex items-center justify-center gap-2.5">
           <div
             className="h-px w-14"
-            style={{ backgroundColor: "rgba(181,18,42,0.85)" }}
+            style={{ backgroundColor: "rgba(181,18,42,0.62)" }}
           />
           <HeartIcon
             size={10}
@@ -124,7 +124,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           />
           <div
             className="h-px w-14"
-            style={{ backgroundColor: "rgba(181,18,42,0.85)" }}
+            style={{ backgroundColor: "rgba(181,18,42,0.62)" }}
           />
         </div>
 
@@ -134,7 +134,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           style={{
             fontFamily: "'Great Vibes', 'Dancing Script', cursive",
             color: "#B5122A",
-            textShadow: "0 2px 3px rgba(255, 238, 220, .95), 0 3px 14px rgba(35, 10, 20, .85)",
+            textShadow: "0 0 2px rgba(255,255,255,1), 0 0 9px rgba(255,235,235,.95), 0 3px 16px rgba(35,10,20,.95)",
             fontSize: "clamp(2.65rem, 10vw, 4.35rem)",
             lineHeight: 1.02,
           }}
@@ -148,6 +148,8 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           style={{
             fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
             color: "#B5122A",
+            WebkitTextStroke: "0.35px rgba(255,245,245,.9)",
+            textShadow: "0 0 2px rgba(255,255,255,1), 0 0 7px rgba(255,225,230,.95), 0 0 14px rgba(181,18,42,.9), 0 2px 8px rgba(0,0,0,.95)",
             fontSize: "clamp(1.05rem, 3.4vw, 1.25rem)",
             fontWeight: 600,
             fontStyle: "italic",
@@ -155,7 +157,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
             textShadow: "0 2px 10px rgba(0,0,0,0.8)",
           }}
         >
-          #MoJaForever <span aria-label="red heart" style={{ color: "#B5122A", fontStyle: "normal", marginLeft: "5px", textShadow: "0 1px 5px rgba(255,255,255,.55)" }}>♥</span>
+          #MoJaForever <span aria-label="red heart" style={{ color: "#c62845", fontStyle: "normal", marginLeft: "5px", textShadow: "0 0 5px rgba(255,255,255,.95), 0 0 10px rgba(181,18,42,.95)" }}>♥</span>
         </p>
       </div>
 
@@ -176,9 +178,9 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
               fontWeight: 600,
               letterSpacing: "0.035em",
               lineHeight: 1.15,
-              color: "#B5122A",
-              background: "linear-gradient(180deg, rgba(35,8,15,0.78), rgba(35,8,15,0.58))",
-              border: "1px solid rgba(181,18,42,0.85)",
+              color: "#f0c879",
+              background: "linear-gradient(180deg, rgba(24,15,12,0.66), rgba(24,15,12,0.42))",
+              border: "1px solid rgba(255,225,163,0.58)",
               boxShadow: "0 3px 18px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.12)",
               textShadow: "0 1px 5px rgba(0,0,0,0.9)",
               backdropFilter: "blur(5px)",
@@ -193,7 +195,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
       {/* Unopened hint at bottom of envelope screen */}
       {!isVideoPlaying && (
         <div className="absolute inset-x-0 bottom-8 z-20 flex flex-col items-center gap-2 pointer-events-none animate-pulse-slow">
-          <div className="px-4 py-1.5 rounded-full border backdrop-blur-md text-xs font-display tracking-widest uppercase" style={{ color: "#B5122A", background: "rgba(35, 8, 15, .82)", borderColor: "rgba(181, 18, 42, .85)" }}>
+          <div className="px-4 py-1.5 rounded-full border backdrop-blur-md text-xs font-display tracking-widest uppercase" style={{ color: "#f2d39a", background: "rgba(83, 30, 49, .78)", borderColor: "rgba(230, 194, 135, .55)" }}>
             Tap anywhere to open
           </div>
         </div>
@@ -202,24 +204,36 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
       {/* 7. Bottom Bouncing Scroll Down indicator */}
       {showOverlay && (
         <div className="absolute inset-x-0 bottom-12 z-10 flex flex-col items-center gap-1.5 pointer-events-none animate-bounce-slow">
-          <span
-            className="text-xs uppercase tracking-[0.25em]"
+          <div
+            className="flex flex-col items-center gap-1 rounded-full px-5 py-2"
             style={{
               color: "#B5122A",
-              textShadow: "0 1px 6px rgba(0,0,0,0.7)",
+              background: "rgba(255,248,246,.78)",
+              border: "1px solid rgba(181,18,42,.72)",
+              boxShadow: "0 0 10px rgba(255,255,255,.9), 0 0 20px rgba(181,18,42,.48), 0 4px 14px rgba(0,0,0,.55)",
+              backdropFilter: "blur(5px)",
+              WebkitBackdropFilter: "blur(5px)",
+            }}
+          >
+          <span
+            className="text-xs uppercase tracking-[0.25em] font-semibold"
+            style={{
+              color: "#B5122A",
+              textShadow: "0 0 5px rgba(255,255,255,1), 0 1px 5px rgba(0,0,0,.35)",
             }}
           >
             SCROLL
           </span>
           <svg
             className="w-5 h-5"
-            style={{ color: "#B5122A" }}
+            style={{ color: "#B5122A", filter: "drop-shadow(0 0 5px rgba(255,255,255,.95))" }}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
           >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" />
           </svg>
+          </div>
         </div>
       )}
     </section>
