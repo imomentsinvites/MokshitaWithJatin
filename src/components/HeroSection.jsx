@@ -1,3 +1,4 @@
+
 import React, { useRef, useState, useEffect } from "react";
 import { HeartIcon } from "./common/Icons";
 import { WEDDING_DATA } from "../constants/weddingData";
@@ -23,8 +24,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
     const video = videoRef.current;
     if (!video) return;
     if (isVideoPlaying) {
-      video.play().catch(() => { });
-      // Fallback timer for 8 seconds (0:08)
+      video.play().catch(() => {});
       const timer = setTimeout(() => {
         setShowOverlay(true);
       }, 8000);
@@ -32,7 +32,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
     }
   }, [isVideoPlaying]);
 
-  // Trigger text overlay precisely at time 0.08 (8.0 seconds)
+  // Trigger text overlay at 8 seconds
   const handleTimeUpdate = () => {
     const video = videoRef.current;
     if (video && video.currentTime >= 8.0 && !showOverlay) {
@@ -47,16 +47,18 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
     if (video) {
       video.src = `${assetBase}assets/background.mp4`;
       video.loop = true;
-      video.play().catch(() => { });
+      video.play().catch(() => {});
     }
   };
+
+  const redGlow = "0 0 2px rgba(255,255,255,1), 0 0 7px rgba(255,225,230,.95), 0 0 15px rgba(181,18,42,.85), 0 3px 12px rgba(0,0,0,.85)";
 
   return (
     <section
       className="hero-viewport"
       onClick={handleHeroClick}
     >
-      {/* Video Element with exact 0.08 timeupdate detection */}
+      {/* Opening Video */}
       <video
         ref={videoRef}
         src={`${assetBase}assets/opening.mp4`}
@@ -73,95 +75,122 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
         onEnded={handleOpeningEnded}
       />
 
-      {/* Cinematic Vignette Overlay matching reference */}
+      {/* Cinematic Vignette */}
       <div
-        className={`absolute inset-0 pointer-events-none transition-opacity duration-1000 ${showOverlay ? "opacity-100" : "opacity-0"
-          }`}
+        className={`absolute inset-0 pointer-events-none transition-opacity duration-1000 ${
+          showOverlay ? "opacity-100" : "opacity-0"
+        }`}
         style={{
           background:
             "linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.15) 45%, rgba(0,0,0,0.55) 100%)",
         }}
       />
 
-      {/* Opened Couple Names Overlay - Appears at time 0.08 */}
+      {/* Couple Names Overlay */}
       <div
-        className={`relative z-10 flex w-full flex-col items-center justify-center px-4 sm:px-6 text-center transition-all duration-1000 transform ${showOverlay
+        className={`relative z-10 flex w-full flex-col items-center justify-center px-4 sm:px-6 text-center transition-all duration-1000 transform ${
+          showOverlay
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 translate-y-6 pointer-events-none"
-          }`}
+        }`}
       >
-        {/* 1. Top Heart Icon */}
+        {/* Top Heart */}
         <div className="mb-2">
           <HeartIcon
             size={24}
             className="mx-auto"
-            style={{ color: "#B5122A", filter: "drop-shadow(0 1px 4px rgba(255,230,230,.55))" }}
+            style={{
+              color: "#B5122A",
+              filter: "drop-shadow(0 0 5px rgba(255,225,230,.95)) drop-shadow(0 0 9px rgba(181,18,42,.8))",
+            }}
           />
         </div>
 
-        {/* 2. Intro Message in 'Great Vibes' / Dancing Script */}
+        {/* Intro Message */}
         <p
           className="mb-1.5 whitespace-pre-line leading-tight"
           style={{
             fontFamily: "'Great Vibes', 'Dancing Script', cursive",
             color: "#B5122A",
-            textShadow: "0 0 2px rgba(255,255,255,1), 0 0 8px rgba(255,235,235,.95), 0 3px 14px rgba(35,10,20,.95)",
+            textShadow: redGlow,
             fontSize: "clamp(22px, 5.5vw, 26px)",
           }}
         >
           {WEDDING_DATA.introMessage}
         </p>
 
-        {/* 3. Divider with Center Heart */}
+        {/* Divider with Heart */}
         <div className="mt-1.5 mb-3 sm:mb-4 flex items-center justify-center gap-2.5">
           <div
             className="h-px w-14"
-            style={{ backgroundColor: "rgba(181,18,42,0.62)" }}
+            style={{
+              backgroundColor: "rgba(181,18,42,0.85)",
+              boxShadow: "0 0 6px rgba(255,220,225,.9)",
+            }}
           />
           <HeartIcon
             size={10}
-            style={{ color: "#B5122A", filter: "drop-shadow(0 1px 3px rgba(255,230,230,.5))" }}
+            style={{
+              color: "#B5122A",
+              filter: "drop-shadow(0 0 5px rgba(255,225,230,.95))",
+            }}
           />
           <div
             className="h-px w-14"
-            style={{ backgroundColor: "rgba(181,18,42,0.62)" }}
+            style={{
+              backgroundColor: "rgba(181,18,42,0.85)",
+              boxShadow: "0 0 6px rgba(255,220,225,.9)",
+            }}
           />
         </div>
 
-        {/* Names arranged as requested: bride, ampersand, groom */}
+        {/* Names */}
         <h1
           className="font-normal flex flex-col items-center"
           style={{
             fontFamily: "'Great Vibes', 'Dancing Script', cursive",
             color: "#B5122A",
-            textShadow: "0 0 2px rgba(255,255,255,1), 0 0 9px rgba(255,235,235,.95), 0 3px 16px rgba(35,10,20,.95)",
+            textShadow: "0 0 3px rgba(255,255,255,1), 0 0 9px rgba(255,225,230,.95), 0 0 18px rgba(181,18,42,.9), 0 3px 15px rgba(0,0,0,.9)",
             fontSize: "clamp(2.65rem, 10vw, 4.35rem)",
             lineHeight: 1.02,
           }}
         >
           <span>Mokshita</span>
-          <span style={{ fontSize: "0.62em", lineHeight: 1.2, margin: "0.06em 0" }}>&amp;</span>
+          <span style={{ fontSize: "0.62em", lineHeight: 1.2, margin: "0.06em 0" }}>
+            &amp;
+          </span>
           <span>Jatin</span>
         </h1>
+
+        {/* Hashtag - Entirely Red */}
         <p
           className="hero-hashtag"
           style={{
             fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
             color: "#B5122A",
-            WebkitTextStroke: "0.35px rgba(255,245,245,.9)",
-            textShadow: "0 0 2px rgba(255,255,255,1), 0 0 7px rgba(255,225,230,.95), 0 0 14px rgba(181,18,42,.9), 0 2px 8px rgba(0,0,0,.95)",
             fontSize: "clamp(1.05rem, 3.4vw, 1.25rem)",
-            fontWeight: 600,
+            fontWeight: 700,
             fontStyle: "italic",
             letterSpacing: "0.08em",
-            textShadow: "0 2px 10px rgba(0,0,0,0.8)",
+            textShadow: "0 0 2px rgba(255,255,255,1), 0 0 7px rgba(255,225,230,1), 0 0 14px rgba(181,18,42,.95), 0 2px 10px rgba(0,0,0,.95)",
           }}
         >
-          #MoJaForever <span aria-label="red heart" style={{ color: "#c62845", fontStyle: "normal", marginLeft: "5px", textShadow: "0 0 5px rgba(255,255,255,.95), 0 0 10px rgba(181,18,42,.95)" }}>♥</span>
+          #MoJaForever
+          <span
+            aria-label="red heart"
+            style={{
+              color: "#B5122A",
+              fontStyle: "normal",
+              marginLeft: "5px",
+              textShadow: "0 0 5px rgba(255,255,255,1), 0 0 12px rgba(181,18,42,.95)",
+            }}
+          >
+            ♥
+          </span>
         </p>
       </div>
 
-      {/* Guru Ji blessing stays briefly after the first tap, then fades away. */}
+      {/* Original Guru Ji Blessing - Unchanged */}
       {showGuruBlessing && (
         <div
           className={`absolute inset-x-0 z-30 flex justify-center px-4 pointer-events-none transition-opacity duration-[1900ms] ease-in-out ${
@@ -192,48 +221,51 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
         </div>
       )}
 
-      {/* Unopened hint at bottom of envelope screen */}
+      {/* Original Tap Anywhere Hint - Unchanged */}
       {!isVideoPlaying && (
         <div className="absolute inset-x-0 bottom-8 z-20 flex flex-col items-center gap-2 pointer-events-none animate-pulse-slow">
-          <div className="px-4 py-1.5 rounded-full border backdrop-blur-md text-xs font-display tracking-widest uppercase" style={{ color: "#f2d39a", background: "rgba(83, 30, 49, .78)", borderColor: "rgba(230, 194, 135, .55)" }}>
+          <div
+            className="px-4 py-1.5 rounded-full border backdrop-blur-md text-xs font-display tracking-widest uppercase"
+            style={{
+              color: "#f2d39a",
+              background: "rgba(83, 30, 49, .78)",
+              borderColor: "rgba(230, 194, 135, .55)",
+            }}
+          >
             Tap anywhere to open
           </div>
         </div>
       )}
 
-      {/* 7. Bottom Bouncing Scroll Down indicator */}
+      {/* Scroll Indicator - Red Glow, No Background or Oval */}
       {showOverlay && (
         <div className="absolute inset-x-0 bottom-12 z-10 flex flex-col items-center gap-1.5 pointer-events-none animate-bounce-slow">
-          <div
-            className="flex flex-col items-center gap-1 rounded-full px-5 py-2"
-            style={{
-              color: "#B5122A",
-              background: "rgba(255,248,246,.78)",
-              border: "1px solid rgba(181,18,42,.72)",
-              boxShadow: "0 0 10px rgba(255,255,255,.9), 0 0 20px rgba(181,18,42,.48), 0 4px 14px rgba(0,0,0,.55)",
-              backdropFilter: "blur(5px)",
-              WebkitBackdropFilter: "blur(5px)",
-            }}
-          >
           <span
             className="text-xs uppercase tracking-[0.25em] font-semibold"
             style={{
               color: "#B5122A",
-              textShadow: "0 0 5px rgba(255,255,255,1), 0 1px 5px rgba(0,0,0,.35)",
+              textShadow: "0 0 3px rgba(255,255,255,1), 0 0 8px rgba(255,225,230,1), 0 0 15px rgba(181,18,42,.95), 0 2px 7px rgba(0,0,0,.95)",
             }}
           >
             SCROLL
           </span>
           <svg
             className="w-5 h-5"
-            style={{ color: "#B5122A", filter: "drop-shadow(0 0 5px rgba(255,255,255,.95))" }}
+            style={{
+              color: "#B5122A",
+              filter: "drop-shadow(0 0 3px rgba(255,255,255,1)) drop-shadow(0 0 8px rgba(181,18,42,.95))",
+            }}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
           >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2.5"
+              d="M19 9l-7 7-7-7"
+            />
           </svg>
-          </div>
         </div>
       )}
     </section>
