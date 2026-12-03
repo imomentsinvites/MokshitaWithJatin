@@ -10,7 +10,6 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
   const [fadeGuruBlessing, setFadeGuruBlessing] = useState(false);
   const assetBase = import.meta.env.BASE_URL;
 
-  // Handle click on the hero screen to start playback
   const handleHeroClick = () => {
     if (!isVideoPlaying && onStartPlayback) {
       onStartPlayback();
@@ -19,20 +18,20 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
     }
   };
 
-  // Play/pause the video when isVideoPlaying state changes
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+
     if (isVideoPlaying) {
       video.play().catch(() => {});
       const timer = setTimeout(() => {
         setShowOverlay(true);
       }, 8000);
+
       return () => clearTimeout(timer);
     }
   }, [isVideoPlaying]);
 
-  // Trigger text overlay at 8 seconds
   const handleTimeUpdate = () => {
     const video = videoRef.current;
     if (video && video.currentTime >= 8.0 && !showOverlay) {
@@ -43,6 +42,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
   const handleOpeningEnded = () => {
     setShowOverlay(true);
     if (onOpeningEnded) onOpeningEnded();
+
     const video = videoRef.current;
     if (video) {
       video.src = `${assetBase}assets/background.mp4`;
@@ -51,7 +51,9 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
     }
   };
 
-  const redGlow = "0 0 2px rgba(255,255,255,1), 0 0 7px rgba(255,225,230,.95), 0 0 15px rgba(181,18,42,.85), 0 3px 12px rgba(0,0,0,.85)";
+  // Clean, subtle shadow for premium text visibility
+  const cleanTextShadow =
+    "0 1px 3px rgba(0,0,0,.8), 0 0 2px rgba(255,255,255,.55)";
 
   return (
     <section
@@ -101,7 +103,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
             className="mx-auto"
             style={{
               color: "#B5122A",
-              filter: "drop-shadow(0 0 5px rgba(255,225,230,.95)) drop-shadow(0 0 9px rgba(181,18,42,.8))",
+              filter: "drop-shadow(0 1px 3px rgba(0,0,0,.65))",
             }}
           />
         </div>
@@ -112,7 +114,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           style={{
             fontFamily: "'Great Vibes', 'Dancing Script', cursive",
             color: "#B5122A",
-            textShadow: redGlow,
+            textShadow: cleanTextShadow,
             fontSize: "clamp(22px, 5.5vw, 26px)",
           }}
         >
@@ -125,21 +127,21 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
             className="h-px w-14"
             style={{
               backgroundColor: "rgba(181,18,42,0.85)",
-              boxShadow: "0 0 6px rgba(255,220,225,.9)",
             }}
           />
+
           <HeartIcon
             size={10}
             style={{
               color: "#B5122A",
-              filter: "drop-shadow(0 0 5px rgba(255,225,230,.95))",
+              filter: "drop-shadow(0 1px 2px rgba(0,0,0,.55))",
             }}
           />
+
           <div
             className="h-px w-14"
             style={{
               backgroundColor: "rgba(181,18,42,0.85)",
-              boxShadow: "0 0 6px rgba(255,220,225,.9)",
             }}
           />
         </div>
@@ -150,34 +152,45 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           style={{
             fontFamily: "'Great Vibes', 'Dancing Script', cursive",
             color: "#B5122A",
-            textShadow: "0 2px 3px rgba(0,0,0,.75), 0 0 2px rgba(255,255,255,.65)",
+            textShadow:
+              "0 2px 3px rgba(0,0,0,.75), 0 0 2px rgba(255,255,255,.65)",
             fontSize: "clamp(2.65rem, 10vw, 4.35rem)",
             lineHeight: 1.02,
           }}
         >
           <span>Mokshita</span>
-          <span style={{ fontSize: "0.62em", lineHeight: 1.2, margin: "0.06em 0" }}>
+
+          <span
+            style={{
+              fontSize: "0.62em",
+              lineHeight: 1.2,
+              margin: "0.06em 0",
+            }}
+          >
             &amp;
           </span>
+
           <span>Jatin</span>
         </h1>
 
-        {/* Hashtag - Entirely Red */}
+        {/* Hashtag - Solid Deep Red and Crisp */}
         <p
           className="hero-hashtag"
           style={{
             fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
             color: "#B5122A",
             WebkitTextFillColor: "#B5122A",
-            WebkitTextStroke: "0.25px rgba(255,245,240,.9)",
+            WebkitTextStroke: "0px transparent",
             fontSize: "clamp(1.05rem, 3.4vw, 1.25rem)",
             fontWeight: 700,
             fontStyle: "italic",
             letterSpacing: "0.08em",
-            textShadow: "0 1px 3px rgba(0,0,0,.85), 0 0 3px rgba(255,255,255,.55)",
+            textShadow:
+              "0 1px 3px rgba(0,0,0,.85), 0 0 3px rgba(255,255,255,.55)",
           }}
         >
           #MoJaForever
+
           <span
             aria-label="red heart"
             style={{
@@ -185,7 +198,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
               WebkitTextFillColor: "#B5122A",
               fontStyle: "normal",
               marginLeft: "5px",
-              textShadow: "0 1px 3px rgba(0,0,0,.8), 0 0 2px rgba(255,255,255,.65)",
+              textShadow: "0 1px 3px rgba(0,0,0,.8)",
             }}
           >
             ♥
@@ -193,7 +206,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
         </p>
       </div>
 
-      {/* Original Guru Ji Blessing - Unchanged */}
+      {/* Guru Ji Blessing - Original Styling and Behaviour */}
       {showGuruBlessing && (
         <div
           className={`absolute inset-x-0 z-30 flex justify-center px-4 pointer-events-none transition-opacity duration-[1900ms] ease-in-out ${
@@ -211,9 +224,11 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
               letterSpacing: "0.035em",
               lineHeight: 1.15,
               color: "#f0c879",
-              background: "linear-gradient(180deg, rgba(24,15,12,0.66), rgba(24,15,12,0.42))",
+              background:
+                "linear-gradient(180deg, rgba(24,15,12,0.66), rgba(24,15,12,0.42))",
               border: "1px solid rgba(255,225,163,0.58)",
-              boxShadow: "0 3px 18px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.12)",
+              boxShadow:
+                "0 3px 18px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.12)",
               textShadow: "0 1px 5px rgba(0,0,0,0.9)",
               backdropFilter: "blur(5px)",
               WebkitBackdropFilter: "blur(5px)",
@@ -224,7 +239,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
         </div>
       )}
 
-      {/* Original Tap Anywhere Hint - Unchanged */}
+      {/* Tap Anywhere to Open - Original Styling */}
       {!isVideoPlaying && (
         <div className="absolute inset-x-0 bottom-8 z-20 flex flex-col items-center gap-2 pointer-events-none animate-pulse-slow">
           <div
@@ -240,23 +255,25 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
         </div>
       )}
 
-      {/* Scroll Indicator - Red Glow, No Background or Oval */}
+      {/* Scroll Indicator - Clean Red, No Background */}
       {showOverlay && (
         <div className="absolute inset-x-0 bottom-12 z-10 flex flex-col items-center gap-1.5 pointer-events-none animate-bounce-slow">
           <span
             className="text-xs uppercase tracking-[0.25em] font-semibold"
             style={{
               color: "#B5122A",
-              textShadow: "0 1px 3px rgba(0,0,0,.9), 0 0 3px rgba(255,255,255,.65)",
+              textShadow:
+                "0 1px 3px rgba(0,0,0,.9), 0 0 3px rgba(255,255,255,.65)",
             }}
           >
             SCROLL
           </span>
+
           <svg
             className="w-5 h-5"
             style={{
               color: "#B5122A",
-              filter: "drop-shadow(0 0 3px rgba(255,255,255,1)) drop-shadow(0 0 8px rgba(181,18,42,.95))",
+              filter: "drop-shadow(0 1px 2px rgba(0,0,0,.8))",
             }}
             fill="none"
             viewBox="0 0 24 24"
