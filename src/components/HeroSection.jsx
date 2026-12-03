@@ -104,7 +104,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           className="mb-1.5 whitespace-pre-line leading-tight"
           style={{
             fontFamily: "'Great Vibes', 'Dancing Script', cursive",
-            color: "#7b263f",
+            color: "#B5122A",
             textShadow: "0 2px 3px rgba(255, 238, 220, .95), 0 3px 12px rgba(35, 10, 20, .85)",
             fontSize: "clamp(22px, 5.5vw, 26px)",
           }}
@@ -116,7 +116,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
         <div className="mt-1.5 mb-3 sm:mb-4 flex items-center justify-center gap-2.5">
           <div
             className="h-px w-14"
-            style={{ backgroundColor: "rgba(181,18,42,0.62)" }}
+            style={{ backgroundColor: "rgba(181,18,42,0.85)" }}
           />
           <HeartIcon
             size={10}
@@ -124,7 +124,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           />
           <div
             className="h-px w-14"
-            style={{ backgroundColor: "rgba(181,18,42,0.62)" }}
+            style={{ backgroundColor: "rgba(181,18,42,0.85)" }}
           />
         </div>
 
@@ -133,7 +133,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           className="font-normal flex flex-col items-center"
           style={{
             fontFamily: "'Great Vibes', 'Dancing Script', cursive",
-            color: "#7b263f",
+            color: "#B5122A",
             textShadow: "0 2px 3px rgba(255, 238, 220, .95), 0 3px 14px rgba(35, 10, 20, .85)",
             fontSize: "clamp(2.65rem, 10vw, 4.35rem)",
             lineHeight: 1.02,
@@ -147,7 +147,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           className="hero-hashtag"
           style={{
             fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
-            color: "#f1d2a9",
+            color: "#B5122A",
             fontSize: "clamp(1.05rem, 3.4vw, 1.25rem)",
             fontWeight: 600,
             fontStyle: "italic",
@@ -155,7 +155,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
             textShadow: "0 2px 10px rgba(0,0,0,0.8)",
           }}
         >
-          #MoJaForever <span aria-label="red heart" style={{ color: "#c62845", fontStyle: "normal", marginLeft: "5px", textShadow: "0 1px 5px rgba(255,255,255,.55)" }}>♥</span>
+          #MoJaForever <span aria-label="red heart" style={{ color: "#B5122A", fontStyle: "normal", marginLeft: "5px", textShadow: "0 1px 5px rgba(255,255,255,.55)" }}>♥</span>
         </p>
       </div>
 
@@ -176,9 +176,9 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
               fontWeight: 600,
               letterSpacing: "0.035em",
               lineHeight: 1.15,
-              color: "#f0c879",
-              background: "linear-gradient(180deg, rgba(24,15,12,0.66), rgba(24,15,12,0.42))",
-              border: "1px solid rgba(255,225,163,0.58)",
+              color: "#B5122A",
+              background: "linear-gradient(180deg, rgba(35,8,15,0.78), rgba(35,8,15,0.58))",
+              border: "1px solid rgba(181,18,42,0.85)",
               boxShadow: "0 3px 18px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.12)",
               textShadow: "0 1px 5px rgba(0,0,0,0.9)",
               backdropFilter: "blur(5px)",
@@ -193,7 +193,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
       {/* Unopened hint at bottom of envelope screen */}
       {!isVideoPlaying && (
         <div className="absolute inset-x-0 bottom-8 z-20 flex flex-col items-center gap-2 pointer-events-none animate-pulse-slow">
-          <div className="px-4 py-1.5 rounded-full border backdrop-blur-md text-xs font-display tracking-widest uppercase" style={{ color: "#f2d39a", background: "rgba(83, 30, 49, .78)", borderColor: "rgba(230, 194, 135, .55)" }}>
+          <div className="px-4 py-1.5 rounded-full border backdrop-blur-md text-xs font-display tracking-widest uppercase" style={{ color: "#B5122A", background: "rgba(35, 8, 15, .82)", borderColor: "rgba(181, 18, 42, .85)" }}>
             Tap anywhere to open
           </div>
         </div>
@@ -205,7 +205,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           <span
             className="text-xs uppercase tracking-[0.25em]"
             style={{
-              color: "#f0c879",
+              color: "#B5122A",
               textShadow: "0 1px 6px rgba(0,0,0,0.7)",
             }}
           >
@@ -213,7 +213,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           </span>
           <svg
             className="w-5 h-5"
-            style={{ color: "#e8c27e" }}
+            style={{ color: "#B5122A" }}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
