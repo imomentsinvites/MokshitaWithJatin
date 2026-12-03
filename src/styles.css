@@ -5768,7 +5768,7 @@ html, body {
 }
 
 
-/* Final invitation refinements */
+/* Refined MoJaForever hashtag only — names and SCROLL retain their original red. */
 .hero-hashtag {
   color: #861A3B !important;
   -webkit-text-fill-color: #861A3B !important;
@@ -5777,8 +5777,8 @@ html, body {
   font-style: italic;
   letter-spacing: .035em;
   text-shadow:
-    0 1px 1px rgba(255, 247, 239, .9),
-    0 2px 7px rgba(65, 19, 36, .28) !important;
+    0 1px 1px rgba(255, 247, 239, .92),
+    0 2px 7px rgba(65, 19, 36, .25) !important;
 }
 .hero-copy-group {
   isolation: isolate;
