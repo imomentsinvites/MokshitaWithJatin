@@ -5806,4 +5806,12 @@ html, body {
 .welcome-couple { color: #f6dba8; font-weight: 500; }
 .welcome-topline, .welcome-with, .luxe-ornament { color: #f4d49b; }
 .welcome-with span, .luxe-ornament span { background: linear-gradient(90deg, transparent, #e6bd79); }
-.hero-hashtag { color: #f2d39a !important; }
+.hero-hashtag {
+  color: #B5122A !important;
+  -webkit-text-fill-color: #B5122A !important;
+  text-shadow:
+    0 0 2px #ffffff,
+    0 0 7px rgba(255, 225, 230, 1),
+    0 0 14px rgba(181, 18, 42, .95),
+    0 2px 10px rgba(0, 0, 0, .95);
+}
