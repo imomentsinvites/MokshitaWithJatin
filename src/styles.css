@@ -5770,9 +5770,9 @@ html, body {
 
 /* Final invitation refinements */
 .hero-hashtag {
-  margin-top: 1.35rem;
-  text-transform: none;
-  line-height: 1.2;
+  color: #B5122A !important;
+  -webkit-text-fill-color: #B5122A !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,.85) !important;
 }
 .hero-guru-blessing {
   color: #f3d9ad;
