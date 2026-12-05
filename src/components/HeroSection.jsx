@@ -152,39 +152,48 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
         </div>
       )}
 
-      {/* Scroll Indicator - Clean Red, No Background */}
+      
+      {/* Scroll Indicator - Matching Burgundy & Gold Theme */}
       {showOverlay && (
-        <div className="absolute inset-x-0 bottom-12 z-10 flex flex-col items-center gap-1.5 pointer-events-none animate-bounce-slow">
+        <div className="absolute inset-x-0 bottom-12 z-10 flex flex-col items-center gap-2 pointer-events-none animate-bounce-slow">
           <span
-            className="text-xs uppercase tracking-[0.25em] font-semibold"
             style={{
-              color: "#B5122A",
+              fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
+              fontSize: "clamp(13px, 3.5vw, 16px)",
+              fontWeight: 700,
+              letterSpacing: "0.28em",
+              color: "#8F1029",
+              WebkitTextStroke: "0.35px #E5BD68",
               textShadow:
-                "0 1px 3px rgba(0,0,0,.9), 0 0 3px rgba(255,255,255,.65)",
+                "0 1px 1px rgba(255,220,145,.9), 0 2px 5px rgba(35,10,15,.8)",
             }}
           >
             SCROLL
           </span>
 
           <svg
-            className="w-5 h-5"
-            style={{
-              color: "#B5122A",
-              filter: "drop-shadow(0 1px 2px rgba(0,0,0,.8))",
-            }}
+            width="25"
+            height="22"
+            viewBox="0 0 25 22"
             fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
+            style={{
+              filter: "drop-shadow(0 2px 3px rgba(0,0,0,.7))",
+            }}
           >
             <path
+              d="M3 4 L12.5 14 L22 4"
+              stroke="#F1CF83"
+              strokeWidth="2.2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              strokeWidth="2.5"
-              d="M19 9l-7 7-7-7"
+            />
+            <path
+              d="M3 4 L12.5 14 L22 4"
+              stroke="#A66B24"
+              strokeWidth="0.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </svg>
         </div>
       )}
-    </section>
-  );
-}
