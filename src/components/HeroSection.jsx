@@ -153,14 +153,13 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
       )}
 
   {showOverlay && (
-    <div className="absolute inset-x-0 bottom-10 z-10 flex justify-center pointer-events-none">
-      <img
-        src={`${assetBase}assets/scroll-indicator.png`}
-        alt="Scroll"
-        className="hero-scroll-artwork"
-        draggable="false"
-      />
-    </div>
+    <img
+      src={`${assetBase}assets/scroll-overlay.webp`}
+      alt="Scroll"
+      className="hero-scroll-canvas"
+      draggable="false"
+      aria-hidden="true"
+    />
   )}
     </section>
   );
