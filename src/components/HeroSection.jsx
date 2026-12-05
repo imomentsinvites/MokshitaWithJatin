@@ -6,15 +6,11 @@ import { WEDDING_DATA } from "../constants/weddingData";
 export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded }) {
   const videoRef = useRef(null);
   const [showOverlay, setShowOverlay] = useState(false);
-  const [showGuruBlessing, setShowGuruBlessing] = useState(true);
-  const [fadeGuruBlessing, setFadeGuruBlessing] = useState(false);
   const assetBase = import.meta.env.BASE_URL;
 
   const handleHeroClick = () => {
     if (!isVideoPlaying && onStartPlayback) {
       onStartPlayback();
-      setTimeout(() => setFadeGuruBlessing(true), 2000);
-      setTimeout(() => setShowGuruBlessing(false), 3900);
     }
   };
 
@@ -64,8 +60,8 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
       <video
         ref={videoRef}
         src={`${assetBase}assets/opening.mp4`}
-        poster={`${assetBase}assets/opening-poster.jpg`}
-        className="absolute inset-0 h-full w-full object-cover"
+        poster={`${assetBase}assets/mo-ja-opening-design.png`}
+        className="absolute inset-0 z-0 h-full w-full object-cover"
         playsInline
         muted
         preload="auto"
@@ -76,6 +72,16 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
         onTimeUpdate={handleTimeUpdate}
         onEnded={handleOpeningEnded}
       />
+
+      {/* Exact opening artwork supplied by the couple. Keep it visible until guests tap to play. */}
+      {!isVideoPlaying && (
+        <img
+          src={`${assetBase}assets/mo-ja-opening-design.png`}
+          alt="Mokshita and Jatin wedding invitation artwork"
+          className="hero-opening-art absolute inset-0 z-10 h-full w-full object-cover"
+          draggable="false"
+        />
+      )}
 
       {/* Cinematic Vignette */}
       <div
@@ -204,39 +210,6 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
           </span>
         </p>
       </div>
-
-      {/* Guru Ji Blessing - Original Styling and Behaviour */}
-      {showGuruBlessing && (
-        <div
-          className={`absolute inset-x-0 z-30 flex justify-center px-4 pointer-events-none transition-opacity duration-[1900ms] ease-in-out ${
-            fadeGuruBlessing ? "opacity-0" : "opacity-100"
-          }`}
-          aria-label="Blessings always Guru Ji"
-          style={{ top: "20%" }}
-        >
-          <p
-            className="rounded-full px-4 py-1.5 text-center"
-            style={{
-              fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
-              fontSize: "clamp(1rem, 3.8vw, 1.25rem)",
-              fontWeight: 600,
-              letterSpacing: "0.035em",
-              lineHeight: 1.15,
-              color: "#f0c879",
-              background:
-                "linear-gradient(180deg, rgba(24,15,12,0.66), rgba(24,15,12,0.42))",
-              border: "1px solid rgba(255,225,163,0.58)",
-              boxShadow:
-                "0 3px 18px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.12)",
-              textShadow: "0 1px 5px rgba(0,0,0,0.9)",
-              backdropFilter: "blur(5px)",
-              WebkitBackdropFilter: "blur(5px)",
-            }}
-          >
-            Blessings always Guru Ji
-          </p>
-        </div>
-      )}
 
       {/* Tap Anywhere to Open - Original Styling */}
       {!isVideoPlaying && (
