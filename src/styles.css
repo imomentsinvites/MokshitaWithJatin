@@ -5861,17 +5861,34 @@ html, body {
   display: block;
   width: auto;
   height: auto;
-  max-width: min(60vw, 460px);
-  max-height: calc(100dvh - 150px);
+  /* Keep the invitation artwork at the same balanced proportion as the 9:16 reference. */
+  max-width: min(58vw, 440px);
+  max-height: calc(100dvh - 190px);
   object-fit: contain;
   object-position: center;
   user-select: none;
   -webkit-user-drag: none;
   filter: drop-shadow(0 8px 22px rgba(0, 0, 0, .22));
 }
+
+/* Compact scroll cue: visually secondary to the couple's invitation artwork. */
+.hero-scroll-artwork {
+  display: block;
+  width: clamp(88px, 24vw, 118px);
+  max-width: 118px;
+  height: auto;
+  object-fit: contain;
+  opacity: .96;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 @media (max-height: 700px) {
   .hero-artwork-image {
-    max-height: calc(100dvh - 112px);
-    max-width: min(60vw, 390px);
+    max-height: calc(100dvh - 150px);
+    max-width: min(58vw, 390px);
+  }
+  .hero-scroll-artwork {
+    width: clamp(82px, 21vw, 104px);
   }
 }
