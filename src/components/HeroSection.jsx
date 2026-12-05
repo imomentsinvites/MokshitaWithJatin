@@ -1,7 +1,5 @@
 
 import React, { useRef, useState, useEffect } from "react";
-import { HeartIcon } from "./common/Icons";
-import { WEDDING_DATA } from "../constants/weddingData";
 
 export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded }) {
   const videoRef = useRef(null);
@@ -88,121 +86,21 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
         }}
       />
 
-      {/* Couple Names Overlay */}
+      {/* Couple artwork: the complete transparent design fades in with the original overlay timing */}
       <div
-        className={`hero-copy-group relative z-10 flex w-full flex-col items-center justify-center px-4 sm:px-6 text-center transition-all duration-1000 transform ${
+        className={`hero-artwork-stage relative z-10 flex w-full items-center justify-center px-3 transition-all duration-1000 transform ${
           showOverlay
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 translate-y-6 pointer-events-none"
         }`}
+        aria-hidden={!showOverlay}
       >
-        {/* Fine champagne-gold rule and heart */}
-        <div className="hero-top-ornament mb-3 flex w-full max-w-[220px] items-center justify-center gap-3">
-          <span className="hero-ornament-line" />
-          <HeartIcon
-            size={27}
-            className="shrink-0"
-            style={{
-              color: "#861A3B",
-              filter: "drop-shadow(0 2px 4px rgba(62,18,34,.24))",
-            }}
-          />
-          <span className="hero-ornament-line" />
-        </div>
-
-        {/* Intro Message */}
-        <p
-          className="mb-1.5 whitespace-pre-line leading-tight"
-          style={{
-            fontFamily: "'Great Vibes', 'Dancing Script', cursive",
-            color: "#B5122A",
-            textShadow: cleanTextShadow,
-            fontSize: "clamp(22px, 5.5vw, 26px)",
-          }}
-        >
-          {WEDDING_DATA.introMessage}
-        </p>
-
-        {/* Divider with Heart */}
-        <div className="mt-2 mb-3 sm:mb-4 flex w-full max-w-[250px] items-center justify-center gap-3">
-          <div
-            className="hero-ornament-line w-14"
-            style={{
-              background: "linear-gradient(90deg, transparent, #B58B52)",
-            }}
-          />
-
-          <HeartIcon
-            size={10}
-            style={{
-              color: "#861A3B",
-              filter: "drop-shadow(0 1px 2px rgba(62,18,34,.2))",
-            }}
-          />
-
-          <div
-            className="hero-ornament-line w-14"
-            style={{
-              background: "linear-gradient(90deg, #B58B52, transparent)",
-            }}
-          />
-        </div>
-
-        {/* Names */}
-        <h1
-          className="font-normal flex flex-col items-center"
-          style={{
-            fontFamily: "'Great Vibes', 'Dancing Script', cursive",
-            color: "#B5122A",
-            textShadow:
-              "0 2px 3px rgba(0,0,0,.75), 0 0 2px rgba(255,255,255,.65)",
-            fontSize: "clamp(2.65rem, 10vw, 4.35rem)",
-            lineHeight: 1.02,
-          }}
-        >
-          <span>Mokshita</span>
-
-          <span
-            style={{
-              fontSize: "0.62em",
-              lineHeight: 1.2,
-              margin: "0.06em 0",
-            }}
-          >
-            &amp;
-          </span>
-
-          <span>Jatin</span>
-        </h1>
-
-        {/* Hashtag - Solid Deep Red and Crisp */}
-        <p
-          className="hero-hashtag"
-          style={{
-            fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
-            color: "#B5122A",
-            WebkitTextFillColor: "#B5122A",
-            WebkitTextStroke: "0px transparent",
-            fontSize: "clamp(1.05rem, 3.4vw, 1.22rem)",
-            fontWeight: 600,
-            fontStyle: "italic",
-            letterSpacing: "0.035em",
-          }}
-        >
-          #MoJaForever
-
-          <span
-            aria-label="red heart"
-            style={{
-              color: "#B5122A",
-              WebkitTextFillColor: "#B5122A",
-              fontStyle: "normal",
-              marginLeft: "6px",
-            }}
-          >
-            ♥
-          </span>
-        </p>
+        <img
+          src={`${assetBase}assets/mojaforever-hero.png`}
+          alt="With love and blessings, Mokshita and Jatin — #MoJaForever"
+          className="hero-artwork-image"
+          draggable="false"
+        />
       </div>
 
       {/* Guru Ji Blessing - Original Styling and Behaviour */}
