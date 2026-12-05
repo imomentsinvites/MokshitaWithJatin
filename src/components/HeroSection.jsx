@@ -153,47 +153,47 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
       )}
 
       
-      {/* Scroll Indicator - Matching Burgundy & Gold Theme */}
-      {showOverlay && (
-        <div className="absolute inset-x-0 bottom-12 z-10 flex flex-col items-center gap-2 pointer-events-none animate-bounce-slow">
-          <span
-            style={{
-              fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
-              fontSize: "clamp(13px, 3.5vw, 16px)",
-              fontWeight: 700,
-              letterSpacing: "0.28em",
-              color: "#8F1029",
-              WebkitTextStroke: "0.35px #E5BD68",
-              textShadow:
-                "0 1px 1px rgba(255,220,145,.9), 0 2px 5px rgba(35,10,15,.8)",
-            }}
-          >
-            SCROLL
-          </span>
+    {/* Scroll Indicator - Matching Burgundy & Gold Theme */}
+    {showOverlay && (
+      <div className="absolute inset-x-0 bottom-12 z-10 flex flex-col items-center gap-2 pointer-events-none animate-bounce-slow">
+        <span
+          style={{
+            fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
+            fontSize: "clamp(13px, 3.5vw, 16px)",
+            fontWeight: 700,
+            letterSpacing: "0.28em",
+            color: "#8F1029",
+            WebkitTextStroke: "0.35px #E5BD68",
+            textShadow:
+              "0 1px 1px rgba(255,220,145,.9), 0 2px 5px rgba(35,10,15,.8)",
+          }}
+        >
+          SCROLL
+        </span>
 
-          <svg
-            width="25"
-            height="22"
-            viewBox="0 0 25 22"
-            fill="none"
-            style={{
-              filter: "drop-shadow(0 2px 3px rgba(0,0,0,.7))",
-            }}
-          >
-            <path
-              d="M3 4 L12.5 14 L22 4"
-              stroke="#F1CF83"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M3 4 L12.5 14 L22 4"
-              stroke="#A66B24"
-              strokeWidth="0.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-      )}
+        <svg
+          width="25"
+          height="22"
+          viewBox="0 0 25 22"
+          fill="none"
+          style={{
+            filter: "drop-shadow(0 2px 3px rgba(0,0,0,.7))",
+          }}
+        >
+          <path
+            d="M3 4 L12.5 14 L22 4"
+            stroke="#F1CF83"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M3 4 L12.5 14 L22 4"
+            stroke="#A66B24"
+            strokeWidth="0.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
+    )}
