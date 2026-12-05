@@ -5861,8 +5861,8 @@ html, body {
   display: block;
   width: auto;
   height: auto;
-  max-width: min(70vw, 540px);
-  max-height: calc(100dvh - 170px);
+  max-width: min(64vw, 490px);
+  max-height: calc(100dvh - 180px);
   object-fit: contain;
   object-position: center;
 }
