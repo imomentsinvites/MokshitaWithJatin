@@ -5861,7 +5861,7 @@ html, body {
   display: block;
   width: auto;
   height: auto;
-  max-width: min(80vw, 460px);
+  max-width: min(60vw, 460px);
   max-height: calc(100dvh - 150px);
   object-fit: contain;
   object-position: center;
@@ -5872,6 +5872,6 @@ html, body {
 @media (max-height: 700px) {
   .hero-artwork-image {
     max-height: calc(100dvh - 112px);
-    max-width: min(80vw, 390px);
+    max-width: min(60vw, 390px);
   }
 }
