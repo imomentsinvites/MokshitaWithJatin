@@ -5850,3 +5850,28 @@ html, body {
 .welcome-couple { color: #f6dba8; font-weight: 500; }
 .welcome-topline, .welcome-with, .luxe-ornament { color: #f4d49b; }
 .welcome-with span, .luxe-ornament span { background: linear-gradient(90deg, transparent, #e6bd79); }
+
+
+/* Full transparent invitation artwork used on the opening hashtag screen. */
+.hero-artwork-stage {
+  min-height: 0;
+  isolation: isolate;
+}
+.hero-artwork-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(94vw, 460px);
+  max-height: calc(100dvh - 150px);
+  object-fit: contain;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, .22));
+}
+@media (max-height: 700px) {
+  .hero-artwork-image {
+    max-height: calc(100dvh - 112px);
+    max-width: min(90vw, 390px);
+  }
+}
