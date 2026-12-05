@@ -10,6 +10,13 @@ const venueDetails = [
     maps: "https://maps.google.com/?q=28.473989,77.013046",
   },
   {
+    title: "22 January 2027",
+    events: "Engagement · 7:00 PM",
+    name: "Iris Banquet",
+    address: "HUDA Gymkhana Club, Sector-4, Gurugram",
+    maps: "https://www.google.com/maps/search/?api=1&query=Iris+Banquet+HUDA+Gymkhana+Club+Sector+4+Gurugram",
+  },
+  {
     title: "23 January 2027",
     events: "Wedding · 7:00 PM",
     name: "The Club House",
