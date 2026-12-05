@@ -5871,14 +5871,19 @@ html, body {
   filter: drop-shadow(0 8px 22px rgba(0, 0, 0, .22));
 }
 
-/* Compact scroll cue: visually secondary to the couple's invitation artwork. */
-.hero-scroll-artwork {
+/* Full-viewport transparent scroll artwork: preserves the exact 9:16
+   placement and proportions supplied in the reference asset. */
+.hero-scroll-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
   display: block;
-  width: clamp(88px, 24vw, 118px);
-  max-width: 118px;
-  height: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  opacity: .96;
+  object-position: center;
+  opacity: .98;
+  pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -5887,8 +5892,5 @@ html, body {
   .hero-artwork-image {
     max-height: calc(100dvh - 150px);
     max-width: min(58vw, 390px);
-  }
-  .hero-scroll-artwork {
-    width: clamp(82px, 21vw, 104px);
   }
 }
