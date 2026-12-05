@@ -86,7 +86,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
         }}
       />
 
-      {/* Couple artwork: the complete transparent design fades in with the original overlay timing */}
+      {/* Couple Artwork */}
       <div
         className={`hero-artwork-stage relative z-10 flex w-full items-center justify-center px-3 transition-all duration-1000 transform ${
           showOverlay
@@ -103,7 +103,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
         />
       </div>
 
-      {/* Guru Ji Blessing - Original Styling and Behaviour */}
+      {/* Guru Ji Blessing */}
       {showGuruBlessing && (
         <div
           className={`absolute inset-x-0 z-30 flex justify-center px-4 pointer-events-none transition-opacity duration-[1900ms] ease-in-out ${
@@ -136,7 +136,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
         </div>
       )}
 
-      {/* Tap Anywhere to Open - Original Styling */}
+      {/* Tap Anywhere to Open */}
       {!isVideoPlaying && (
         <div className="absolute inset-x-0 bottom-8 z-20 flex flex-col items-center gap-2 pointer-events-none animate-pulse-slow">
           <div
@@ -152,48 +152,52 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
         </div>
       )}
 
-      
-    {/* Scroll Indicator - Matching Burgundy & Gold Theme */}
-    {showOverlay && (
-      <div className="absolute inset-x-0 bottom-12 z-10 flex flex-col items-center gap-2 pointer-events-none animate-bounce-slow">
-        <span
-          style={{
-            fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
-            fontSize: "clamp(13px, 3.5vw, 16px)",
-            fontWeight: 700,
-            letterSpacing: "0.28em",
-            color: "#8F1029",
-            WebkitTextStroke: "0.35px #E5BD68",
-            textShadow:
-              "0 1px 1px rgba(255,220,145,.9), 0 2px 5px rgba(35,10,15,.8)",
-          }}
+      {/* Scroll Indicator - Burgundy & Gold Theme */}
+      {showOverlay && (
+        <div
+          className="absolute inset-x-0 bottom-12 z-10 flex flex-col items-center gap-2 pointer-events-none animate-bounce-slow"
         >
-          SCROLL
-        </span>
+          <span
+            style={{
+              fontFamily: "'Cormorant Garamond', 'Playfair Display', serif",
+              fontSize: "clamp(13px, 3.5vw, 16px)",
+              fontWeight: 700,
+              letterSpacing: "0.28em",
+              color: "#8F1029",
+              WebkitTextStroke: "0.35px #E5BD68",
+              textShadow:
+                "0 1px 1px rgba(255,220,145,.9), 0 2px 5px rgba(35,10,15,.8)",
+            }}
+          >
+            SCROLL
+          </span>
 
-        <svg
-          width="25"
-          height="22"
-          viewBox="0 0 25 22"
-          fill="none"
-          style={{
-            filter: "drop-shadow(0 2px 3px rgba(0,0,0,.7))",
-          }}
-        >
-          <path
-            d="M3 4 L12.5 14 L22 4"
-            stroke="#F1CF83"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M3 4 L12.5 14 L22 4"
-            stroke="#A66B24"
-            strokeWidth="0.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </div>
-    )}
+          <svg
+            width="25"
+            height="22"
+            viewBox="0 0 25 22"
+            fill="none"
+            style={{
+              filter: "drop-shadow(0 2px 3px rgba(0,0,0,.7))",
+            }}
+          >
+            <path
+              d="M3 4 L12.5 14 L22 4"
+              stroke="#F1CF83"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M3 4 L12.5 14 L22 4"
+              stroke="#A66B24"
+              strokeWidth="0.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+      )}
+    </section>
+  );
+}
