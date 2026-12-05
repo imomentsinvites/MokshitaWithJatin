@@ -5861,14 +5861,10 @@ html, body {
   display: block;
   width: auto;
   height: auto;
-  /* Keep the invitation artwork at the same balanced proportion as the 9:16 reference. */
-  max-width: min(58vw, 440px);
-  max-height: calc(100dvh - 190px);
+  max-width: min(70vw, 540px);
+  max-height: calc(100dvh - 170px);
   object-fit: contain;
   object-position: center;
-  user-select: none;
-  -webkit-user-drag: none;
-  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, .22));
 }
 
 /* Full-viewport transparent scroll artwork: preserves the exact 9:16
