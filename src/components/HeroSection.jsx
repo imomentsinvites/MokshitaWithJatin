@@ -157,7 +157,7 @@ export function HeroSection({ isVideoPlaying, onStartPlayback, onOpeningEnded })
       <img
         src={`${assetBase}assets/scroll-indicator.png`}
         alt="Scroll"
-        className="w-[32vw] max-w-[150px] h-auto object-contain"
+        className="hero-scroll-artwork"
         draggable="false"
       />
     </div>
